@@ -1835,7 +1835,7 @@
         transition: max-height 250ms ease;
       }
       .fbs-accordion-row.fbs-open .fbs-accordion-body {
-        max-height: 200px;
+        max-height: 260px;
       }
       .fbs-accordion-row.fbs-open .fbs-accordion-icon {
         transform: rotate(45deg);
@@ -1866,6 +1866,20 @@
       #fbs-offer-banner::-webkit-scrollbar-thumb:hover {
         background: linear-gradient(180deg, #e0399a, #8f2569);
         background-clip: padding-box;
+      }
+      #fbs-chat-panel-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: #c81e78 rgba(122, 31, 92, 0.08);
+      }
+      #fbs-chat-panel-scroll::-webkit-scrollbar {
+        width: 6px;
+      }
+      #fbs-chat-panel-scroll::-webkit-scrollbar-track {
+        background: rgba(122, 31, 92, 0.08);
+      }
+      #fbs-chat-panel-scroll::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #c81e78, #7a1f5c);
+        border-radius: 8px;
       }
     </style>
 
@@ -1966,10 +1980,15 @@
                   >escueladevalleverde.com</span
                 >
               </div>
-              <p class="text-white/70 text-sm leading-relaxed px-6 pb-6">
+              <p class="text-white/70 text-sm leading-relaxed px-6 pb-2">
                 This exact page — always on, mobile-friendly, and easy to find.
                 One link to share on Facebook, in group chats, or on a
                 tarpaulin.
+              </p>
+              <p class="text-white/40 text-[11px] leading-relaxed px-6 pb-6">
+                Don't like "escueladevalleverde.com"? The domain name is
+                customizable — we can register your preferred name instead,
+                depending on availability.
               </p>
             </div>
           </div>
@@ -2057,8 +2076,10 @@
               </button>
               <div class="fbs-accordion-body px-5">
                 <p class="text-white/60 text-xs pb-4">
-                  A clean, memorable web address for your school instead of a
-                  generic subdomain.
+                  A clean, memorable web address for your school — fully
+                  customizable. You're not stuck with this demo's name; you can
+                  choose your own preferred domain (e.g. yourschoolname.com),
+                  subject to availability.
                 </p>
               </div>
             </div>
@@ -2326,9 +2347,10 @@
           </p>
           <p class="text-white/50 text-xs mt-2 fbs-selectable">
             Web Solutions Specialist: Zymon —
-            <span class="text-white/80 font-semibold"
+            <span class="text-white/80 font-semibold break-words"
               >jinuel.ramos@frontlinebusiness.com.ph</span
             >
+            · <span class="text-white/80 font-semibold">0927 910 6488</span>
           </p>
         </div>
       </section>
@@ -2368,11 +2390,11 @@
 
     <div
       id="fbs-chat-panel"
-      class="fixed bottom-5 right-5 z-50 w-[300px] max-w-[90vw] rounded-2xl shadow-2xl overflow-hidden hidden"
+      class="fixed bottom-5 right-5 z-50 w-[300px] max-w-[90vw] max-h-[calc(100vh-40px)] rounded-2xl shadow-2xl overflow-hidden hidden flex flex-col"
       style="border: 1px solid #eee"
     >
       <div
-        class="px-4 py-3 flex items-center gap-3"
+        class="px-4 py-3 flex items-center gap-3 shrink-0"
         style="background: linear-gradient(135deg, #c81e78, #7a1f5c)"
       >
         <img
@@ -2396,139 +2418,211 @@
           &times;
         </button>
       </div>
-
-      <!-- default panel body -->
-      <div
-        id="fbs-panel-body-default"
-        class="bg-white px-4 py-4 text-sm text-[#3a1236] space-y-3"
-      >
-        <p>Hi! This single-page site was built as a demo for your school.</p>
-        <p>
-          Our local-school package for a site like this starts at
-          <span class="font-semibold">₱9,000</span> — includes hosting, domain,
-          and SSL for one year.
-        </p>
-        <div class="flex flex-wrap gap-2 pt-1">
-          <button
-            onclick="fbsShowChip('pricing')"
-            class="text-xs font-medium px-3 py-1.5 rounded-full border"
-            style="border-color: #7a1f5c33; color: #7a1f5c"
-          >
-            💰 See pricing
-          </button>
-          <button
-            onclick="fbsShowChip('edit')"
-            class="text-xs font-medium px-3 py-1.5 rounded-full border"
-            style="border-color: #7a1f5c33; color: #7a1f5c"
-          >
-            ✏️ I want to edit something
-          </button>
-          <button
-            onclick="fbsShowChip('contact')"
-            class="text-xs font-medium px-3 py-1.5 rounded-full border"
-            style="border-color: #7a1f5c33; color: #7a1f5c"
-          >
-            📩 Talk to Zymon
-          </button>
-          <button
-            onclick="fbsForceShowModal()"
-            class="text-xs font-medium px-3 py-1.5 rounded-full border"
-            style="border-color: #7a1f5c33; color: #7a1f5c"
-          >
-            🎁 View full offer
-          </button>
+      <div id="fbs-chat-panel-scroll" class="overflow-y-auto min-h-0">
+        <!-- default panel body -->
+        <div
+          id="fbs-panel-body-default"
+          class="bg-white px-4 py-4 text-sm text-[#3a1236] space-y-3"
+        >
+          <p>Hi! This single-page site was built as a demo for your school.</p>
+          <p>
+            Our local-school package for a site like this starts at
+            <span class="font-semibold">₱9,000</span> — includes hosting,
+            domain, and SSL for one year.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button
+              onclick="fbsShowChip('pricing')"
+              class="text-xs font-medium px-3 py-1.5 rounded-full border"
+              style="border-color: #7a1f5c33; color: #7a1f5c"
+            >
+              💰 See pricing
+            </button>
+            <button
+              onclick="fbsShowChip('edit')"
+              class="text-xs font-medium px-3 py-1.5 rounded-full border"
+              style="border-color: #7a1f5c33; color: #7a1f5c"
+            >
+              ✏️ I want to edit something
+            </button>
+            <button
+              onclick="fbsShowChip('contact')"
+              class="text-xs font-medium px-3 py-1.5 rounded-full border"
+              style="border-color: #7a1f5c33; color: #7a1f5c"
+            >
+              📩 Talk to Zymon
+            </button>
+            <button
+              onclick="fbsForceShowModal()"
+              class="text-xs font-medium px-3 py-1.5 rounded-full border"
+              style="border-color: #7a1f5c33; color: #7a1f5c"
+            >
+              🎁 View full offer
+            </button>
+          </div>
         </div>
-      </div>
 
-      <!-- pricing chip body -->
-      <div
-        id="fbs-panel-body-pricing"
-        class="hidden bg-white px-4 py-4 text-sm text-[#3a1236] space-y-3"
-      >
-        <button
-          onclick="fbsShowChip('default')"
-          class="text-xs text-[#7a1f5c]/70 hover:underline"
+        <!-- pricing chip body -->
+        <div
+          id="fbs-panel-body-pricing"
+          class="hidden bg-white px-4 py-4 text-sm text-[#3a1236] space-y-3"
         >
-          &larr; Back
-        </button>
-        <p>
-          The local-school package is <span class="font-semibold">₱9,000</span>,
-          all-in:
-        </p>
-        <ul class="text-xs text-[#3a1236]/80 space-y-1 list-disc pl-4">
-          <li>Responsive design</li>
-          <li>SSL certificate</li>
-          <li>1 year hosting + 1 year domain</li>
-          <li>Basic SEO</li>
-          <li>Content / photo edits included</li>
-        </ul>
-        <p class="text-xs text-[#3a1236]/60">
-          Additional pages beyond this single-page layout are a separate quote.
-        </p>
-        <a
-          href="mailto:jinuel.ramos@frontlinebusiness.com.ph?subject=Website%20Pricing%20Inquiry"
-          class="block text-center w-full py-2.5 rounded-full text-white text-sm font-semibold hover:brightness-110 transition"
-          style="background: linear-gradient(135deg, #c81e78, #7a1f5c)"
-          >Ask About Pricing</a
-        >
-      </div>
+          <button
+            onclick="fbsShowChip('default')"
+            class="text-xs text-[#7a1f5c]/70 hover:underline"
+          >
+            &larr; Back
+          </button>
+          <p>
+            The local-school package is
+            <span class="font-semibold">₱9,000</span>, all-in:
+          </p>
+          <ul class="text-xs text-[#3a1236]/80 space-y-1 list-disc pl-4">
+            <li>Responsive design</li>
+            <li>SSL certificate</li>
+            <li>
+              1 year hosting + 1 year domain (customizable name, subject to
+              availability)
+            </li>
+            <li>Basic SEO</li>
+            <li>Content / photo edits included</li>
+          </ul>
+          <p class="text-xs text-[#3a1236]/60">
+            Additional pages beyond this single-page layout are a separate
+            quote.
+          </p>
+          <a
+            href="mailto:jinuel.ramos@frontlinebusiness.com.ph?subject=Website%20Pricing%20Inquiry"
+            class="block text-center w-full py-2.5 rounded-full text-white text-sm font-semibold hover:brightness-110 transition"
+            style="background: linear-gradient(135deg, #c81e78, #7a1f5c)"
+            >Ask About Pricing</a
+          >
+          <p class="text-center text-xs text-[#3a1236]/50">
+            or call/text
+            <a
+              href="tel:+639279106488"
+              class="font-semibold hover:underline"
+              style="color: #7a1f5c"
+              >0927 910 6488</a
+            >
+          </p>
+        </div>
 
-      <!-- edit chip body -->
-      <div
-        id="fbs-panel-body-edit"
-        class="hidden bg-white px-4 py-4 text-sm text-[#3a1236] space-y-3"
-      >
-        <button
-          onclick="fbsShowChip('default')"
-          class="text-xs text-[#7a1f5c]/70 hover:underline"
+        <!-- edit chip body -->
+        <div
+          id="fbs-panel-body-edit"
+          class="hidden bg-white px-4 py-4 text-sm text-[#3a1236] space-y-3"
         >
-          &larr; Back
-        </button>
-        <p>
-          Content and photo edits are included in the ₱9,000 package — just tell
-          us what to change and we'll update the live site for you.
-        </p>
-        <p class="text-xs text-[#3a1236]/60">
-          Adding extra pages beyond this single-page layout is a separate scope,
-          quoted apart from the package.
-        </p>
-        <a
-          href="mailto:jinuel.ramos@frontlinebusiness.com.ph?subject=Website%20Edit%20Request"
-          class="block text-center w-full py-2.5 rounded-full text-white text-sm font-semibold hover:brightness-110 transition"
-          style="background: linear-gradient(135deg, #c81e78, #7a1f5c)"
-          >Request an Edit</a
-        >
-      </div>
+          <button
+            onclick="fbsShowChip('default')"
+            class="text-xs text-[#7a1f5c]/70 hover:underline"
+          >
+            &larr; Back
+          </button>
+          <p>
+            Content and photo edits are included in the ₱9,000 package — just
+            tell us what to change and we'll update the live site for you.
+          </p>
+          <p class="text-xs text-[#3a1236]/60">
+            Adding extra pages beyond this single-page layout is a separate
+            scope, quoted apart from the package.
+          </p>
+          <a
+            href="mailto:jinuel.ramos@frontlinebusiness.com.ph?subject=Website%20Edit%20Request"
+            class="block text-center w-full py-2.5 rounded-full text-white text-sm font-semibold hover:brightness-110 transition"
+            style="background: linear-gradient(135deg, #c81e78, #7a1f5c)"
+            >Request an Edit</a
+          >
+          <p class="text-center text-xs text-[#3a1236]/50">
+            or call/text
+            <a
+              href="tel:+639279106488"
+              class="font-semibold hover:underline"
+              style="color: #7a1f5c"
+              >0927 910 6488</a
+            >
+          </p>
+        </div>
 
-      <!-- contact chip body -->
-      <div
-        id="fbs-panel-body-contact"
-        class="hidden bg-white px-4 py-4 text-sm text-[#3a1236] space-y-3"
-      >
-        <button
-          onclick="fbsShowChip('default')"
-          class="text-xs text-[#7a1f5c]/70 hover:underline"
+        <!-- contact chip body -->
+        <div
+          id="fbs-panel-body-contact"
+          class="hidden bg-white px-4 py-4 text-sm text-[#3a1236] space-y-3"
         >
-          &larr; Back
-        </button>
-        <p>You can reach our Web Solutions Specialist, Zymon, directly:</p>
-        <p class="text-sm font-semibold text-[#3a1236] fbs-selectable">
-          jinuel.ramos@frontlinebusiness.com.ph
-        </p>
-        <a
-          href="mailto:jinuel.ramos@frontlinebusiness.com.ph?subject=Website%20Inquiry"
-          class="block text-center w-full py-2.5 rounded-full text-white text-sm font-semibold hover:brightness-110 transition"
-          style="background: linear-gradient(135deg, #c81e78, #7a1f5c)"
-          >Contact Us</a
-        >
-        <a
-          href="https://frontlinebusiness.com.ph/web-singlepage?id=17"
-          target="_blank"
-          rel="noopener"
-          class="block text-center w-full py-2 text-xs font-medium hover:underline"
-          style="color: #7a1f5c"
-          >View Package Details</a
-        >
+          <button
+            onclick="fbsShowChip('default')"
+            class="text-xs text-[#7a1f5c]/70 hover:underline"
+          >
+            &larr; Back
+          </button>
+          <p>You can reach our Web Solutions Specialist, Zymon, directly:</p>
+          <div
+            class="flex items-center gap-2 rounded-xl px-3 py-2"
+            style="background: #7a1f5c0d"
+          >
+            <svg
+              class="w-4 h-4 shrink-0"
+              style="color: #7a1f5c"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+              />
+            </svg>
+            <span
+              class="text-[11px] font-semibold text-[#3a1236] fbs-selectable whitespace-nowrap"
+              >jinuel.ramos@frontlinebusiness.com.ph</span
+            >
+          </div>
+          <div
+            class="flex items-center gap-2 rounded-xl px-3 py-2"
+            style="background: #7a1f5c0d"
+          >
+            <svg
+              class="w-4 h-4 shrink-0"
+              style="color: #7a1f5c"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+              />
+            </svg>
+            <span
+              class="text-sm font-semibold text-[#3a1236] fbs-selectable whitespace-nowrap"
+              >0927 910 6488</span
+            >
+          </div>
+          <a
+            href="mailto:jinuel.ramos@frontlinebusiness.com.ph?subject=Website%20Inquiry"
+            class="block text-center w-full py-2.5 rounded-full text-white text-sm font-semibold hover:brightness-110 transition"
+            style="background: linear-gradient(135deg, #c81e78, #7a1f5c)"
+            >Contact Us</a
+          >
+          <a
+            href="tel:+639279106488"
+            class="block text-center w-full py-2.5 rounded-full text-sm font-semibold border transition"
+            style="border-color: #7a1f5c33; color: #7a1f5c"
+            >Call / Text 0927 910 6488</a
+          >
+          <a
+            href="https://frontlinebusiness.com.ph/web-singlepage?id=17"
+            target="_blank"
+            rel="noopener"
+            class="block text-center w-full py-2 text-xs font-medium hover:underline"
+            style="color: #7a1f5c"
+            >View Package Details</a
+          >
+        </div>
       </div>
     </div>
 
@@ -2715,10 +2809,13 @@
         }, 900);
       });
 
-      // ---- A2: offer modal — scroll-depth OR exit-intent trigger, once per session ----
+      // ---- A2: offer modal — scroll-depth trigger only, once per page load ----
+      // (uses an in-memory flag, not sessionStorage, so a refresh resets it and
+      // scrolling past 60% will show the modal again)
       const fbsModalBackdrop = document.getElementById(
         "fbs-offer-modal-backdrop",
       );
+      let fbsModalShownThisLoad = false;
 
       function fbsOpenModalNow() {
         fbsModalBackdrop.classList.remove("hidden");
@@ -2727,13 +2824,13 @@
       }
 
       function fbsShowModal() {
-        if (sessionStorage.getItem("fbs_modal_shown")) return;
-        sessionStorage.setItem("fbs_modal_shown", "1");
+        if (fbsModalShownThisLoad) return;
+        fbsModalShownThisLoad = true;
         fbsOpenModalNow();
       }
 
       // manual trigger (e.g. "View full offer" in the chat panel) — always works,
-      // regardless of whether the automatic once-per-session popup already fired
+      // regardless of whether the automatic popup already fired this page load
       window.fbsForceShowModal = function () {
         fbsOpenModalNow();
       };
@@ -2744,11 +2841,11 @@
         document.body.style.overflow = "";
       };
 
-      // trigger 1: scroll depth (~60% of page) — signals genuine interest, not just a landing bounce
+      // trigger: scroll depth (~60% of page) — signals genuine interest, not just a landing bounce
       window.addEventListener(
         "scroll",
         () => {
-          if (sessionStorage.getItem("fbs_modal_shown")) return;
+          if (fbsModalShownThisLoad) return;
           const scrollTop =
             window.scrollY || document.documentElement.scrollTop;
           const docHeight =
@@ -2757,12 +2854,6 @@
         },
         { passive: true },
       );
-
-      // trigger 2: exit-intent (desktop only — cursor leaves toward the top of the viewport)
-      document.addEventListener("mouseout", (e) => {
-        if (sessionStorage.getItem("fbs_modal_shown")) return;
-        if (!e.relatedTarget && e.clientY <= 0) fbsShowModal();
-      });
 
       // close on backdrop click / Escape key
       fbsModalBackdrop.addEventListener("click", (e) => {
